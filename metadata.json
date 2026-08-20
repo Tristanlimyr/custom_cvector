@@ -1,0 +1,43 @@
+{
+    "project": "custom_cvector",
+    "crash_type": "none",
+    "sanitizer": "undefined",
+    "repo": "/Users/tristanlim/Desktop/AI4PR/proof-repair/AutoRocq-Repair/AutoRocq-bench/benchmarks/custom_cvector",
+    "vcs": "local",
+    "vulnerable_commit": "working-tree",
+    "target_function": "cvector_at",
+    "source_file": "cvector.c",
+    "fuzz_target": "cvector_fuzzer",
+    "harness": {
+        "entrypoint": "main",
+        "source_file": "cvector_fuzzer.c"
+    },
+    "frama_c_command": "frama-c -wp -wp-rte -wp-prover Coq -wp-interactive=update -wp-fct cvector_at cvector.c",
+    "capturing_target": {
+        "function": "cvector_at",
+        "source_file": "cvector.c",
+        "stem": "cvector_at",
+        "frama_c_command": "frama-c -wp -wp-rte -wp-prover Coq -wp-interactive=update -wp-fct cvector_at cvector.c"
+    },
+    "arvo_instances": [
+        {
+            "localId": 1,
+            "crash_state": [
+                "cvector_at"
+            ],
+            "frame_depth": 0
+        }
+    ],
+    "reproducer": {
+        "poc_file": "reproducer/poc",
+        "fuzz_target": "cvector_fuzzer",
+        "sanitizer": "undefined",
+        "crashes_unfixed": false,
+        "trace_build": "set -eu\ncd /src\nmkdir -p /out\nCFLAGS=\"-O0 -g -fno-omit-frame-pointer -finstrument-functions\" LDFLAGS=\"-rdynamic -ldl\" /src/build.sh\n"
+    },
+    "notes": [
+        "This is a local, non-crash benchmark for the Frama-C/ACSL workflow.",
+        "No oracle_spec or validation.necessity_evidence is used: the selected input establishes dynamic scope, and benign-corpus inputs validate inferred specifications.",
+        "The implementation is intentionally small; repair experiments can weaken or remove the bounds check to create an open RTE obligation."
+    ]
+}
